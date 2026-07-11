@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>评链通 - 全渠道电商口碑与售后增长系统</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">评</div>
+          <div>
+            <strong>评链通</strong>
+            <span>AI客服与口碑中台</span>
+          </div>
+        </div>
+        <div class="role-card">
+          <span>当前角色</span>
+          <strong id="current-role">超级管理员</strong>
+          <p id="current-role-desc">当前为全量权限；正式版按岗位展示菜单。</p>
+        </div>
+        <nav class="nav" aria-label="主导航">
+          <div class="nav-group">
+            <span class="nav-label">核心工作区</span>
+              <button class="nav-item active" data-view="overview">智能工作台</button>
+              <button class="nav-item" data-view="aiReply">AI回复</button>
+              <button class="nav-item" data-view="returns">待处理工单</button>
+              <button class="nav-item" data-view="imports">数据同步</button>
+              <button class="nav-item" data-view="insights">运营复盘</button>
+          </div>
+          <details class="nav-advanced">
+            <summary>管理配置</summary>
+            <div class="nav-group">
+              <span class="nav-label">主管</span>
+              <button class="nav-item" data-view="feedback">消息与反馈</button>
+              <button class="nav-item" data-view="sla">进度与超时</button>
+              <button class="nav-item" data-view="ugc">素材沉淀</button>
+              <button class="nav-item" data-view="coupons">复购激励</button>
+            </div>
+            <div class="nav-group">
+              <span class="nav-label">配置</span>
+              <button class="nav-item" data-view="channels">平台接入</button>
+              <button class="nav-item" data-view="templates">AI知识库/风控</button>
+              <button class="nav-item" data-view="compliance">合规与授权</button>
+              <button class="nav-item" data-view="settings">账号权限</button>
+            </div>
+            <div class="nav-group">
+              <span class="nav-label">管理员</span>
+              <button class="nav-item" data-view="modelConfig">模型配置</button>
+              <button class="nav-item" data-view="orders">订单明细</button>
+              <button class="nav-item" data-view="delivery">交付清单</button>
+              <button class="nav-item" data-view="roadmap">AI客服扩展</button>
+            </div>
+          </details>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">全渠道商家侧 SaaS · MVP</p>
+            <h1 id="page-title">增长工作台</h1>
+          </div>
+          <div class="top-actions">
+            <select id="account-switch" aria-label="演示账号切换">
+              <option value="admin">管理员-总部</option>
+              <option value="ops">运营主管-华东日化组</option>
+              <option value="service">售后客服-拼多多组</option>
+              <option value="viewer">只读观察员-领导</option>
+            </select>
+            <select id="platform-filter" aria-label="平台筛选">
+              <option value="all">全部平台</option>
+              <option value="淘宝">淘宝</option>
+              <option value="拼多多">拼多多</option>
+              <option value="抖店">抖店</option>
+              <option value="京东">京东</option>
+              <option value="微信私域">微信私域</option>
+            </select>
+            <button class="secondary" id="simulate-feedback">模拟新消息</button>
+            <button class="primary" id="smart-run">今日一键处理</button>
+          </div>
+        </header>
+
+        <section class="view active" id="overview-view">
+          <div class="value-strip">
+            <span><strong>满意用户</strong> 引导回原平台评价</span>
+            <span><strong>不满意用户</strong> 进入售后工单处理</span>
+            <span><strong>授权内容</strong> 沉淀买家秀素材库</span>
+            <span><strong>复购激励</strong> 发券/积分/会员权益</span>
+          </div>
+          <section class="panel scope-panel">
+            <div class="panel-head">
+              <div>
+                <h2>经营范围</h2>
+                <p class="muted">先圈定平台、店铺组、负责人和类目，下面所有数据自动跟随筛选。</p>
+              </div>
+              <button class="secondary" id="reset-scope">重置范围</button>
+            </div>
+            <div class="scope-grid">
+              <label>
+                <span>平台</span>
+                <select>
+                  <option>全部平台</option>
+                  <option>拼多多</option>
+                  <option>抖店</option>
+                  <option>淘宝</option>
+                  <option>京东</option>
+                </select>
+              </label>
+              <label>
+                <span>店铺组</span>
+                <select>
+                  <option>全部店铺组</option>
+                  <option>华东日化组</option>
+                  <option>服饰直播组</option>
+                  <option>家电自营组</option>
+                </select>
+              </label>
+              <label>
+                <span>负责人</span>
+                <select>
+                  <option>全部负责人</option>
+                  <option>王主管</option>
+                  <option>李主管</option>
+                  <option>陈主管</option>
+                </select>
+              </label>
+              <label>
+                <span>商品类目</span>
+                <select>
+                  <option>全部类目</option>
+                  <option>个护美妆</option>
+                  <option>户外服饰</option>
+                  <option>家居百货</option>
+                  <option>厨房电器</option>
+                </select>
+              </label>
+              <label class="scope-search">
+                <span>关键词</span>
+                <input placeholder="搜店铺 / 商品 / 问题" />
+              </label>
+            </div>
+          </section>
+          <section class="panel smart-panel">
+            <div class="panel-head">
+              <div>
+                <h2>全渠道总控台</h2>
+                <p class="muted">按异常优先级管理多店铺、多商品、多平台客服与口碑任务。</p>
+              </div>
+              <div class="button-row">
+                <button class="secondary" id="smart-sync">刷新数据</button>
+                <button class="primary" id="smart-run-panel">自动分诊</button>
+              </div>
+            </div>
+            <div class="next-action">
+              <div>
+                <span>优先处理</span>
+                <strong id="next-action-title">处理人工确认事项</strong>
+                <p id="next-action-desc">差评、退款、投诉这类事情不能全自动，先交给人工确认。</p>
+              </div>
+              <button class="primary big-action" id="start-work">进入处理</button>
+            </div>
+            <div class="smart-grid" id="smart-grid"></div>
+            <div class="smart-flow" id="smart-flow"></div>
+          </section>
+          <section class="ops-layout">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>异常队列</h2>
+                  <p class="muted">像订单后台一样按状态处理，不逐店铺翻找。</p>
+                </div>
+                <div class="segmented">
+                  <button class="active">全部</button>
+                  <button>差评风险</button>
+                  <button>临近超时</button>
+                  <button>待主管</button>
+                </div>
+              </div>
+              <div class="table ops-table" id="ops-queue"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>店铺矩阵</h2>
+                  <p class="muted">先看哪家店异常最多，再下钻处理。</p>
+                </div>
+                <button class="secondary" id="batch-assign">批量分派</button>
+              </div>
+              <div class="table store-table" id="store-matrix"></div>
+            </section>
+          </section>
+          <section class="panel module-gap">
+            <div class="panel-head">
+              <div>
+                <h2>商品问题总览</h2>
+                <p class="muted">按商品聚合评价、售后、客服消息和AI标签，优先处理高风险商品。</p>
+              </div>
+              <button class="secondary" data-jump="insights">查看完整复盘</button>
+            </div>
+            <div class="table product-ops-table" id="product-ops-table"></div>
+          </section>
+          <div class="metric-grid" id="overview-metrics"></div>
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>今日待办</h2>
+                <button class="ghost" data-jump="feedback">查看反馈</button>
+              </div>
+              <div class="stack-list" id="todo-list"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>增长漏斗</h2>
+                <span class="muted">订单完成后的运营路径</span>
+              </div>
+              <div class="funnel" id="growth-funnel"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="orders-view">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>订单触达</h2>
+              <div class="button-row">
+                <button class="secondary" id="import-orders">模拟Excel导入</button>
+                <button class="primary" id="send-invites">批量生成反馈链接</button>
+              </div>
+            </div>
+            <div class="table" id="order-table"></div>
+          </div>
+        </section>
+
+        <section class="view" id="feedback-view">
+          <div class="feedback-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>用户反馈池</h2>
+                <div class="segmented" id="feedback-filter">
+                  <button class="active" data-feedback-filter="all">全部</button>
+                  <button data-feedback-filter="satisfied">满意</button>
+                  <button data-feedback-filter="risk">风险</button>
+                  <button data-feedback-filter="service">售后</button>
+                </div>
+              </div>
+              <div class="stack-list" id="feedback-list"></div>
+            </section>
+            <section class="panel phone-panel">
+              <div class="panel-head">
+                <h2>用户反馈页预览</h2>
+                <span class="muted">包裹卡/短信/企微入口</span>
+              </div>
+              <div class="phone-preview">
+                <div class="phone-top">评链通售后服务</div>
+                <h3>收到商品了吗？</h3>
+                <p>提交真实体验，可领取复购券；如有问题，我们会优先处理。</p>
+                <div class="rating-row">★ ★ ★ ★ ☆</div>
+                <button>满意，去平台评价</button>
+                <button class="light">不满意，申请售后</button>
+                <button class="light">上传买家秀领券</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="returns-view">
+          <div class="ticket-board">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>售后工单</h2>
+                  <p class="muted">按状态、风险和SLA推进，保留AI建议与处理记录。</p>
+                </div>
+                <button class="primary" id="add-ticket">新增售后工单</button>
+              </div>
+              <div class="ticket-kanban" id="ticket-kanban"></div>
+              <div class="table module-gap" id="ticket-table"></div>
+            </div>
+            <div class="panel">
+              <h2>处理规范</h2>
+              <div class="rule-list" id="ticket-rule-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="aiReply-view">
+          <div class="ai-workspace">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>AI回复工作台</h2>
+                  <p class="muted">DeepSeek优先生成回复，缺少Key时使用本地规则兜底。</p>
+                </div>
+                <button class="secondary" id="load-sample-message">载入样例</button>
+              </div>
+              <div class="ai-form">
+                <label>
+                  <span>平台</span>
+                  <select id="ai-platform">
+                    <option>拼多多</option>
+                    <option>淘宝</option>
+                    <option>抖店</option>
+                    <option>京东</option>
+                  </select>
+                </label>
+                <label>
+                  <span>店铺</span>
+                  <input id="ai-store" value="PDD-日化旗舰店01" />
+                </label>
+                <label>
+                  <span>商品</span>
+                  <input id="ai-product" value="清透防晒乳 SPF50" />
+                </label>
+                <label class="wide">
+                  <span>用户消息</span>
+                  <textarea id="ai-message" rows="5">味道太冲了，我想退货，不处理我就差评。</textarea>
+                </label>
+              </div>
+              <div class="button-row module-gap">
+                <button class="primary" id="generate-ai-reply">生成回复建议</button>
+                <button class="secondary" id="approve-ai-reply">确认并生成工单</button>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>回复结果</h2>
+                <span class="muted" id="ai-provider-status">模型状态检测中</span>
+              </div>
+              <div class="ai-result" id="ai-result"></div>
+            </section>
+          </div>
+          <section class="panel module-gap">
+            <div class="panel-head">
+              <h2>AI质检记录</h2>
+              <span class="muted">展示回复风险、违规词和人工确认要求</span>
+            </div>
+            <div class="table" id="ai-log-table"></div>
+          </section>
+        </section>
+
+        <section class="view" id="ugc-view">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>买家秀素材库</h2>
+              <span class="muted">只沉淀用户授权内容</span>
+            </div>
+            <div class="ugc-grid" id="ugc-grid"></div>
+          </div>
+        </section>
+
+        <section class="view" id="coupons-view">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>复购激励</h2>
+                <button class="primary" id="issue-coupon">发放复购券</button>
+              </div>
+              <div class="stack-list" id="coupon-list"></div>
+            </section>
+            <section class="panel">
+              <h2>激励规则</h2>
+              <div class="rule-list" id="rule-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="insights-view">
+          <div class="metric-grid" id="insight-metrics"></div>
+          <div class="two-column">
+            <section class="panel">
+              <h2>AI反馈摘要</h2>
+              <div class="insight-list" id="insight-list"></div>
+            </section>
+            <section class="panel">
+              <h2>商品问题排行</h2>
+              <div class="bar-list" id="issue-bars"></div>
+            </section>
+          </div>
+          <section class="panel module-gap">
+            <div class="panel-head">
+              <h2>商品健康度</h2>
+              <span class="muted">按反馈、售后、授权素材和复购表现综合判断</span>
+            </div>
+            <div class="product-health-grid" id="product-health-grid"></div>
+          </section>
+        </section>
+
+        <section class="view" id="channels-view">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>平台接入中心</h2>
+                <p class="muted">运营发起授权，主管/管理员可追踪负责人、授权状态、到期提醒和缺失权限。</p>
+              </div>
+            </div>
+            <div class="channel-grid" id="channel-grid"></div>
+            <div class="table module-gap" id="authorization-table"></div>
+            <div class="panel-head module-gap">
+              <div>
+                <h2>正式接入日志</h2>
+                <p class="muted">记录授权链接生成、同步条件检查、回调接收和阻塞原因。</p>
+              </div>
+            </div>
+            <div class="table module-gap" id="sync-job-table"></div>
+          </div>
+        </section>
+
+        <section class="view" id="imports-view">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>数据导入映射</h2>
+                <div class="button-row">
+                  <button class="secondary" id="load-sample-csv">载入样例CSV</button>
+                  <button class="primary" id="validate-import">校验字段</button>
+                </div>
+              </div>
+              <textarea class="csv-box" id="csv-input" rows="7" placeholder="platform,product,buyer,status,amount"></textarea>
+              <div class="button-row module-gap">
+                <button class="primary" id="import-csv">导入CSV</button>
+                <button class="secondary" id="clear-local-data">清空演示缓存</button>
+              </div>
+              <div class="table" id="import-table"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>导入批次</h2>
+                <span class="muted">先支持Excel，后续接平台/ERP</span>
+              </div>
+              <div class="stack-list" id="batch-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="templates-view">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>AI知识库</h2>
+                <button class="primary" id="save-template">保存模板</button>
+              </div>
+              <div class="stack-list" id="template-list"></div>
+            </section>
+            <section class="panel">
+              <h2>风控规则</h2>
+              <div class="rule-list" id="touch-rule-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="modelConfig-view">
+          <div class="model-layout">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>模型配置</h2>
+                  <p class="muted">仅管理员可配置。API Key只写入本地服务内存，不回显明文，不保存到浏览器缓存。</p>
+                </div>
+                <button class="secondary" id="test-model-status">检测状态</button>
+              </div>
+              <div class="model-grid" id="model-provider-grid"></div>
+              <div class="config-form module-gap">
+                <label class="wide-field">
+                  <span>DeepSeek API Key</span>
+                  <input
+                    id="model-api-key"
+                    type="password"
+                    placeholder="仅管理员录入，保存后不回显"
+                    autocomplete="new-password"
+                    spellcheck="false"
+                    oncopy="return false"
+                    oncut="return false"
+                    oncontextmenu="return false"
+                  />
+                </label>
+                <label>
+                  <span>默认模型</span>
+                  <select id="model-name">
+                    <option value="deepseek-chat">deepseek-chat</option>
+                    <option value="deepseek-reasoner">deepseek-reasoner</option>
+                    <option value="custom">自定义模型名</option>
+                  </select>
+                </label>
+                <label>
+                  <span>接口地址</span>
+                  <input id="model-endpoint" value="https://api.deepseek.com/chat/completions" />
+                </label>
+                <label>
+                  <span>Temperature</span>
+                  <input id="model-temperature" type="number" min="0" max="1" step="0.1" value="0.2" />
+                </label>
+                <label>
+                  <span>最大输出Token</span>
+                  <input id="model-max-tokens" type="number" min="100" max="2000" step="50" value="300" />
+                </label>
+              </div>
+              <div class="button-row module-gap">
+                <button class="primary" id="save-model-config">保存配置</button>
+                <button class="secondary" id="reset-model-config">恢复默认</button>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>审核策略</h2>
+                <span class="muted" id="model-status-text">等待检测</span>
+              </div>
+              <div class="rule-list" id="model-policy-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="sla-view">
+          <div class="metric-grid" id="sla-metrics"></div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>任务SLA看板</h2>
+              <button class="primary" id="dispatch-task">一键分派</button>
+            </div>
+            <div class="table" id="sla-table"></div>
+          </div>
+        </section>
+
+        <section class="view" id="compliance-view">
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>合规授权清单</h2>
+                <button class="primary" id="run-compliance">执行自检</button>
+              </div>
+              <div class="stack-list" id="compliance-list"></div>
+            </section>
+            <section class="panel">
+              <h2>风险边界</h2>
+              <div class="rule-list" id="risk-boundary-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="settings-view">
+          <div class="two-column">
+            <section class="panel">
+              <h2>账号角色</h2>
+              <div class="table" id="role-table"></div>
+            </section>
+            <section class="panel">
+              <h2>组织权限链路</h2>
+              <div class="stack-list" id="setting-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="delivery-view">
+          <div class="two-column">
+            <section class="panel">
+              <h2>一期交付清单</h2>
+              <div class="stack-list" id="delivery-list"></div>
+            </section>
+            <section class="panel">
+              <h2>接口与数据表</h2>
+              <div class="table compact-table" id="tech-table"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="roadmap-view">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>AI客服扩展路线</h2>
+              <span class="muted">第二阶段接入，不影响第一阶段口碑售后闭环</span>
+            </div>
+            <div class="roadmap-grid" id="roadmap-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
