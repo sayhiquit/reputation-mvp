@@ -1,0 +1,4 @@
+platform,shop_name,after_sale_id,order_id,buyer_mask,product_name,after_sale_type,reason,amount,status,applied_at
+拼多多,PDD-日化旗舰店01,AS-SAMPLE-001,PDD20260711088,新***客,舒缓补水面膜,退款,使用后刺激,39.9,待商家处理,2026-07-11 12:05:00
+京东,京东-小家电自营02,AS-SAMPLE-002,JD20260711118,J***8,迷你破壁机,退货,包装破损机器有瑕疵,199,处理中,2026-07-11 12:35:00
+抖店,抖店-户外直播店03,AS-SAMPLE-003,DY20260711108,刘***,轻量防晒衣,换货,尺码偏小,169,已完成,2026-07-11 12:25:00

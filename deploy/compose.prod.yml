@@ -1,0 +1,64 @@
+name: reputation-mvp
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    env_file:
+      - ${APP_ENV_FILE:-.env.production}
+    environment:
+      APP_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4174
+      DATABASE_PATH: /data/reputation_mvp.db
+      UPLOAD_DIR: /data/uploads
+      PUBLIC_BASE_URL: https://${DOMAIN}
+    expose:
+      - "4174"
+    volumes:
+      - reputation-data:/data
+      - ./${APP_ENV_FILE:-.env.production}:/app/.env
+      - ./backups:/backups
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - backend
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  caddy:
+    image: caddy:2.8-alpine
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - backend
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+networks:
+  backend:
+
+volumes:
+  reputation-data:
+  caddy-data:
+  caddy-config:

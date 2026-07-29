@@ -1,8 +1,17 @@
 .env
+deploy/.env.production
+deploy/backups/
 *.db
 *.sqlite
 *.sqlite3
 __pycache__/
+uploads/
+backups/
+runtime-server.out
+runtime-server.err
+*.log
+*.db-wal
+*.db-shm
 *.py[cod]
 .DS_Store
 Thumbs.db

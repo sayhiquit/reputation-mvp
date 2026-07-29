@@ -1,0 +1,22 @@
+services:
+  reputation-mvp:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "4174:4174"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4174
+      DATABASE_PATH: /data/reputation_mvp.db
+      UPLOAD_DIR: /data/uploads
+      FEEDBACK_TOKEN_SECRET: ${FEEDBACK_TOKEN_SECRET:-change-this-before-production}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-chat}
+      DEEPSEEK_ENDPOINT: ${DEEPSEEK_ENDPOINT:-https://api.deepseek.com/chat/completions}
+    volumes:
+      - reputation-data:/data
+    restart: unless-stopped
+
+volumes:
+  reputation-data:

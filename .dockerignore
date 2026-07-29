@@ -1,0 +1,13 @@
+.git
+__pycache__
+*.pyc
+*.db
+*.db-shm
+*.db-wal
+uploads
+.env
+deploy/.env.production
+deploy/backups
+backups
+*.log
+server-test.*
